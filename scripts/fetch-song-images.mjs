@@ -43,6 +43,7 @@ const MANUAL_OVERRIDES = {
   'Wonderful Octave-IDOLiSH7 Ver.-': 'Wonderful Octave -IDOLiSH7 ver.-',
   'Wonderful Octave-Re:vale ver.-': 'Wonderful Octave -Re:vale ver.-',
   'Pieces of The Wolrd': 'Pieces of The World',
+  '激情': 'Gekijo',
 };
 
 // ---------- ユーティリティ ----------
