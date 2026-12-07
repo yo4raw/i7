@@ -76,7 +76,7 @@ test.describe('インデックス対象の絞り込み (ADR 0057)', () => {
   });
 
   test('ツール系・一覧ページには robots メタが付かない', async ({ page }) => {
-    for (const path of ['/', '/cards/', '/songs/', '/events/', '/score-calc/', '/score-calc/spec/', '/card-compare/', '/point-calc/']) {
+    for (const path of ['/', '/cards/', '/songs/', '/events/', '/score-calc/', '/score-calc/spec/', '/card-compare/', '/point-calc/', '/fav-songs/']) {
       await page.goto(`${BASE}${path}`);
       await expect(page.locator('meta[name="robots"]'), `${path} は index 対象であること`).toHaveCount(0);
     }
@@ -109,6 +109,7 @@ test.describe('ツールページの静的な解説 (ADR 0058)', () => {
     { path: '/score-calc/max-score-finder/', label: '編成組合計算' },
     { path: '/card-compare/', label: '衣装比較' },
     { path: '/point-calc/', label: 'ポイント芸計算' },
+    { path: '/fav-songs/', label: '好きな曲3選' },
   ];
 
   for (const { path, label } of TOOLS) {
@@ -146,6 +147,7 @@ test.describe('サイト内リンクの到達性', () => {
     '/score-calc/max-score-finder/',
     '/card-compare/',
     '/point-calc/',
+    '/fav-songs/',
     '/about/',
     '/releases/',
   ];

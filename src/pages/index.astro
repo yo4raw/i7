@@ -53,6 +53,7 @@ const toolCards: FeatureCard[] = [
   { href: `${base}score-calc/max-score-finder/`, title: '編成組合計算', desc: '所持衣装の中から算術期待値が最大になる編成を総当たりで探索。理論最大値での評価にも切替可。' },
   { href: `${base}card-compare/`, title: '衣装比較', desc: '楽曲を固定し、スコアアップは期待値／最大値、判定縮小はカバー率で全衣装をランキング比較。' },
   { href: `${base}point-calc/`, title: 'ポイント芸計算', desc: 'イベントptを狙った数字にぴったり合わせるライブの組合せを、回数の少ない順に提示。' },
+  { href: `${base}fav-songs/`, title: '好きな曲3選', desc: 'グループごとに好きな曲を最大3曲選んで1枚の画像にまとめ、Xなどでシェア。CD曲やソロ・ユニット曲も収録。' },
 ];
 
 const registerCards: FeatureCard[] = [
@@ -64,7 +65,7 @@ const registerCards: FeatureCard[] = [
 
 const categories: { heading: string; cards: FeatureCard[] }[] = [
   { heading: 'データベース', cards: databaseCards },
-  { heading: 'スコア計算ツール', cards: toolCards },
+  { heading: 'ツール', cards: toolCards },
   { heading: '登録・管理', cards: registerCards },
 ];
 ---

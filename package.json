@@ -17,6 +17,7 @@
     "extract-fixtures": "node scripts/extract-test-fixtures.ts",
     "extract-point-calc-golden": "node scripts/extract-point-calc-golden.mjs",
     "fetch-songs": "bash scripts/fetch-song-images-local.sh",
+    "fetch-song-catalog": "node scripts/fetch-song-catalog.mjs",
     "prepare": "git config core.hooksPath .husky"
   },
   "dependencies": {

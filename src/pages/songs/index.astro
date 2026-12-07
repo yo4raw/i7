@@ -21,7 +21,15 @@ const collectionLd = collectionPageLd({
 ---
 
 <BaseLayout title="楽曲一覧" description={PAGE_DESCRIPTIONS.songs} breadcrumbs={breadcrumbs} jsonLd={collectionLd}>
-  <h1 class="text-3xl font-bold text-display mb-6">楽曲一覧</h1>
+  <div class="flex items-baseline justify-between gap-3 flex-wrap mb-6">
+    <h1 class="text-3xl font-bold text-display">楽曲一覧</h1>
+    <a
+      href={`${base}fav-songs/`}
+      class="text-sm font-medium text-gray-900 underline underline-offset-2 decoration-gray-400 hover:decoration-gray-900"
+    >
+      好きな曲3選を作る →
+    </a>
+  </div>
 
   <SongList songs={allSongs} categories={categories} base={base} client:load />
 </BaseLayout>

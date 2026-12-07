@@ -22,16 +22,17 @@ test.describe('ホームページ', () => {
 
   test('主な機能カテゴリと衣装内訳が表示される', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'データベース' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'スコア計算ツール' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'ツール' })).toBeVisible();
     await expect(page.getByRole('heading', { name: '登録・管理' })).toBeVisible();
     await expect(page.getByRole('heading', { name: '衣装内訳' })).toBeVisible();
   });
 
-  test('追加機能（衣装比較・編成組合計算・共通ブローチ）のリンクカードがある', async ({ page }) => {
+  test('追加機能（衣装比較・編成組合計算・好きな曲3選・共通ブローチ）のリンクカードがある', async ({ page }) => {
     // 同じ href はフッターのサイト内リンク集 (ADR 0063) にも出るため、
     // main 配下に絞らないと strict mode 違反になる。ここで見たいのは本文のリンクカード。
     await expect(page.locator('main a[href$="/card-compare/"]')).toBeVisible();
     await expect(page.locator('main a[href$="/score-calc/max-score-finder/"]')).toBeVisible();
+    await expect(page.locator('main a[href$="/fav-songs/"]')).toBeVisible();
     await expect(page.locator('main a[href$="/shared-broach/"]')).toBeVisible();
   });
 

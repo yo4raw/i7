@@ -124,6 +124,7 @@ export const SITE_LINKS: ReadonlyArray<{ href: string; label: string }> = [
   { href: `${BASE}/score-calc/max-score-finder/`, label: '編成組合計算' },
   { href: `${BASE}/card-compare/`, label: '衣装比較' },
   { href: `${BASE}/point-calc/`, label: 'ポイント芸計算' },
+  { href: `${BASE}/fav-songs/`, label: '好きな曲3選' },
   { href: `${BASE}/about/`, label: 'このサイトについて' },
   { href: `${BASE}/releases/`, label: 'リリース履歴' },
 ];

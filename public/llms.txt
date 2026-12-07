@@ -16,6 +16,8 @@
 - [スコア計算ロジックの仕様解説](https://i7.yo4raw.com/score-calc/spec/): センタースキル・特効・判定縮小などの計算方法を図で説明します。
 - [編成組合計算](https://i7.yo4raw.com/score-calc/max-score-finder/): ハイスコアイベント向けに、理論期待値が最大となる6枚編成を総当たりで探索。所持衣装縛りにも対応します。
 - [衣装比較](https://i7.yo4raw.com/card-compare/): スコアアップ量や判定縮小カバー率を並べて、編成に強い衣装を見つけられます。
+- [ポイント芸計算](https://i7.yo4raw.com/point-calc/): 目標ポイントに対するライブの組合せを自動で算出します。
+- [好きな曲3選](https://i7.yo4raw.com/fav-songs/): グループごとに好きな曲を3曲選んで画像化し、SNSでシェアできます。
 - [所持衣装管理](https://i7.yo4raw.com/mycard/): 所持衣装を登録・管理。所持状況をもとにスコア計算や編成探索に活用できます。
 - [保存デッキ](https://i7.yo4raw.com/decks/): スコア計算で組んだ編成を保存・呼び出しできます。
 - [ラビットノート](https://i7.yo4raw.com/rabbit-note/): 集めたラビットノートの状況を記録・管理できます。
