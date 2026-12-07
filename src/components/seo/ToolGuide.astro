@@ -29,11 +29,13 @@ interface Props {
   steps: Step[];
   /** 補足・注意点 */
   notes?: string[];
+  /** 補足・注意点の見出し（既定: 計算の前提と注意点） */
+  notesHeading?: string;
   /** よくある質問 */
   faqs?: Faq[];
 }
 
-const { summary, steps, notes = [], faqs = [] } = Astro.props;
+const { summary, steps, notes = [], notesHeading = '計算の前提と注意点', faqs = [] } = Astro.props;
 ---
 
 <section class="mt-10 surface-card p-6" aria-labelledby="tool-guide-heading">
@@ -55,7 +57,7 @@ const { summary, steps, notes = [], faqs = [] } = Astro.props;
 
   {notes.length > 0 && (
     <>
-      <h3 class="text-base font-semibold text-gray-900 mb-2">計算の前提と注意点</h3>
+      <h3 class="text-base font-semibold text-gray-900 mb-2">{notesHeading}</h3>
       <ul class="mb-6 list-disc pl-5 space-y-1.5 text-sm text-gray-700 text-pretty">
         {notes.map((note) => <li>{note}</li>)}
       </ul>

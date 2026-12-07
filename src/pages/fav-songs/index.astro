@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FavSongsTool from '../../components/favSongs/FavSongsTool.svelte';
+import ToolGuide from '../../components/seo/ToolGuide.astro';
+import rawCatalog from '../../data/song-catalog.json' with { type: 'json' };
+import type { CatalogSong } from '../../lib/favSongs/types';
+import { PAGE_DESCRIPTIONS } from '../../lib/seo';
+
+const catalog = rawCatalog as CatalogSong[];
+const base = import.meta.env.BASE_URL;
+const sharePageUrl = new URL(`${base}fav-songs/`, Astro.site).toString();
+
+const breadcrumbs = [
+  { name: 'ホーム', url: base },
+  { name: '好きな曲3選', url: `${base}fav-songs/` },
+];
+
+const guideSteps = [
+  {
+    title: '対象のグループ枠と表示形式を選ぶ',
+    body: '初期状態では IDOLiSH7・TRIGGER・Re:vale・ŹOOĻ・MEZZO" の 5 枠が表示されています。ソロ曲やユニット・シャッフル・合同曲（「その他」枠）も含めたい場合はチップをタップして ON にします。「1位・2位・3位を表示」に切り替えるとランキング形式にもできます。',
+  },
+  {
+    title: 'グループごとに好きな曲を最大 3 曲選ぶ',
+    body: '「+ 曲を選ぶ」をタップするとジャケット画像付きの検索画面が開きます。ゲーム収録曲だけでなく CD 収録曲も含めた全楽曲から選べます。任意で曲ごとの一言コメント（最大 36 文字）や作成者名も入力できます。',
+  },
+  {
+    title: '画像を保存・コピーして X（Twitter）などで共有する',
+    body: '1 曲以上選ぶと下部に 1 枚完結の共有画像がリアルタイム生成されます。スマホなら「画像ごと共有する」、PC なら「画像をコピー」または「画像をダウンロード」から「Xの投稿画面を開く」を使ってそのままポストできます。',
+  },
+];
+
+const guideNotes = [
+  '選択した楽曲・コメント・設定はお使いの端末の localStorage に自動保存されます。サーバーへは送信されず、フッターのバックアップ機能（エクスポート／インポート）の対象にも含まれます。',
+  'ON になっている枠でも 1 曲も選ばれていない枠は出力画像から自動で省かれるため、特定のグループだけに絞った画像もそのまま作れます。',
+  '「その他」枠にはフラウェ・ピタゴラス・ŹOOĻ 内ペアなどのグループ内ユニット曲、シャッフルユニット曲、グループ合同曲をまとめています。',
+];
+
+const guideFaqs = [
+  {
+    q: '3 曲すべて埋めなくても画像を作れますか？',
+    a: 'はい。全体で 1 曲以上選ばれていれば画像化でき、1〜2 曲だけ選んだ枠があってもそのまま出力できます。',
+  },
+  {
+    q: 'X の投稿画面を開いたときに画像が自動で添付されないのはなぜですか？',
+    a: 'Web ブラウザの仕様上、投稿リンク（Web Intent）だけでは画像を自動添付できません。スマホでは「画像ごと共有する」を使うと画像付きで X アプリを開けます。PC では「画像をコピー」を押してから投稿欄で貼り付け（Ctrl+V / Cmd+V）するのが手軽です。',
+  },
+];
+---
+
+<BaseLayout title="好きな曲3選" description={PAGE_DESCRIPTIONS.favSongs} breadcrumbs={breadcrumbs}>
+  <div class="mb-6">
+    <h1 class="text-3xl font-bold text-display text-gray-900">好きな曲3選</h1>
+    <p class="mt-1.5 text-sm text-gray-600">
+      グループごとに好きな曲を最大 3 曲選んで 1 枚の画像にまとめ、X（Twitter）などでシェアできます。
+    </p>
+  </div>
+
+  <FavSongsTool catalog={catalog} sharePageUrl={sharePageUrl} client:load />
+
+  <ToolGuide
+    summary="アイドリッシュセブンの全楽曲（ゲーム未実装の CD 曲・ソロ曲・ユニット曲を含む）からグループごとに好きな曲を最大 3 曲ずつ選び、X（Twitter）のタイムラインで見切れずに読める 1 枚のシート画像を生成するツールです。"
+    steps={guideSteps}
+    notes={guideNotes}
+    notesHeading="補足・注意点"
+    faqs={guideFaqs}
+  />
+</BaseLayout>

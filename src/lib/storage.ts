@@ -18,6 +18,7 @@ export const STORAGE_KEYS = {
   POINT_CALC_STATE: 'i7_point_calc_state',
   CARD_SKILL_LEVELS: 'i7_card_skill_levels',
   SHARE_IMAGE_FORMAT: 'i7_share_image_format',
+  FAV_SONGS_STATE: 'i7_fav_songs_state',
 } as const;
 
 export function loadJson<T>(key: string, fallback: T): T {

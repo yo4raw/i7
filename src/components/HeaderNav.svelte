@@ -25,12 +25,13 @@
     { href: `${base}events/`, label: 'イベント情報' },
     { href: `${base}mycard/`, label: '所持衣装' },
     {
-      label: 'スコア計算',
+      label: 'ツール',
       children: [
         { href: `${base}score-calc/`, label: 'スコア計算' },
         { href: `${base}score-calc/max-score-finder/`, label: '編成組合計算' },
         { href: `${base}card-compare/`, label: '衣装比較' },
         { href: `${base}point-calc/`, label: 'ポイント芸計算' },
+        { href: `${base}fav-songs/`, label: '好きな曲3選' },
       ],
     },
     {
