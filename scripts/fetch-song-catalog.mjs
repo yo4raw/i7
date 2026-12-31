@@ -360,6 +360,8 @@ async function fetchImageUrls(filenames) {
     }
     if (data.query?.pages) {
       for (const page of Object.values(data.query.pages)) {
+        // InstantCommons 経由の Wikimedia Commons 無関係画像を除外し、Wiki ローカル画像のみ採用
+        if (page.imagerepository !== 'local') continue;
         const url = page.imageinfo?.[0]?.url;
         if (!url) continue;
         const normTitle = page.title;

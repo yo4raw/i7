@@ -104,11 +104,12 @@
     "image": "29.webp"
   },
   {
-    "id": "w-i-know-you",
+    "id": "152",
+    "songId": 152,
     "title": "i know you",
     "group": "IDOLiSH7",
     "artist": "IDOLiSH7",
-    "image": "w-i-know-you.webp"
+    "image": "152.webp"
   },
   {
     "id": "86",
@@ -316,6 +317,14 @@
     "image": "128.webp"
   },
   {
+    "id": "153",
+    "songId": 153,
+    "title": "エンドレルム",
+    "group": "IDOLiSH7",
+    "artist": "IDOLiSH7",
+    "image": "153.webp"
+  },
+  {
     "id": "94",
     "songId": 94,
     "title": "ナナツイロ REALiZE",
@@ -512,6 +521,13 @@
     "group": "TRIGGER",
     "artist": "TRIGGER",
     "image": "80.webp"
+  },
+  {
+    "id": "w-reincarnation",
+    "title": "REINCARNATION",
+    "group": "TRIGGER",
+    "artist": "TRIGGER",
+    "image": "w-reincarnation.webp"
   },
   {
     "id": "17",
@@ -876,11 +892,12 @@
     "image": "6.webp"
   },
   {
-    "id": "w-black-toccata",
+    "id": "154",
+    "songId": 154,
     "title": "Black Toccata",
     "group": "ŹOOĻ",
     "artist": "ŹOOĻ",
-    "image": "w-black-toccata.webp"
+    "image": "154.webp"
   },
   {
     "id": "137",
@@ -1010,6 +1027,14 @@
     "image": "22.webp"
   },
   {
+    "id": "155",
+    "songId": 155,
+    "title": "Unknown Despair",
+    "group": "ŹOOĻ",
+    "artist": "ŹOOĻ",
+    "image": "155.webp"
+  },
+  {
     "id": "35",
     "songId": 35,
     "title": "Utopia",
@@ -1115,7 +1140,8 @@
     "image": "87.webp"
   },
   {
-    "id": "w-platinum-beat",
+    "id": "157",
+    "songId": 157,
     "title": "Platinum Beat",
     "group": "MEZZO\"",
     "artist": "MEZZO\"",
@@ -1123,7 +1149,7 @@
       "四葉環",
       "逢坂壮五"
     ],
-    "image": "w-platinum-beat.webp"
+    "image": "157.webp"
   },
   {
     "id": "141",
@@ -1150,7 +1176,8 @@
     "image": "109.webp"
   },
   {
-    "id": "w-trust",
+    "id": "156",
+    "songId": 156,
     "title": "Trust",
     "group": "MEZZO\"",
     "artist": "MEZZO\"",
@@ -1158,7 +1185,7 @@
       "四葉環",
       "逢坂壮五"
     ],
-    "image": "w-trust.webp"
+    "image": "156.webp"
   },
   {
     "id": "142",
@@ -1922,6 +1949,13 @@
       "七瀬陸"
     ],
     "image": "w-kaiketsu-mystery.webp"
+  },
+  {
+    "id": "w-gekijo-trigger-idolish7-version",
+    "title": "激情（TRIGGER & IDOLiSH7 Ver.）",
+    "group": "その他",
+    "artist": "IDOLiSH7 & TRIGGER",
+    "image": "w-gekijo-trigger-idolish7-version.webp"
   },
   {
     "id": "w-aoku",
