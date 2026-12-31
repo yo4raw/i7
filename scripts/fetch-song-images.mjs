@@ -83,10 +83,70 @@ async function fetchWikiSongPages() {
 
 // ---------- Step 2: Wikitext 解析 (Revisions API) ----------
 
+/** ページ先頭の {{Songs ... }} インフォボックスのみを括弧深さ一致で切り出す */
+function extractSongsInfobox(wikitext) {
+  const start = wikitext.search(/\{\{Songs(?:\s|\|)/i);
+  if (start < 0) return '';
+  let depth = 0;
+  for (let i = start; i < wikitext.length - 1; i++) {
+    if (wikitext[i] === '{' && wikitext[i + 1] === '{') {
+      depth++;
+      i++;
+    } else if (wikitext[i] === '}' && wikitext[i + 1] === '}') {
+      depth--;
+      if (depth === 0) return wikitext.slice(start, i + 2);
+      i++;
+    }
+  }
+  return wikitext.slice(start);
+}
+
 /**
- * wikitext から Japanese, Translation, Image を抽出
+ * インフォボックスの |Image= (<gallery> または単一行) とページ名フォールバックから
+ * 画像ファイル名候補を優先度順に抽出する
  */
-function parseWikitext(wikitext) {
+function extractImageCandidates(wikitext, pageName) {
+  const infobox = extractSongsInfobox(wikitext) || wikitext;
+  const cleanComments = infobox.replaceAll(/<!--[\s\S]*?-->/g, '');
+  const candidates = [];
+
+  const addFile = (raw) => {
+    if (!raw) return;
+    let cleaned = raw
+      .trim()
+      .replace(/^File:/i, '')
+      .replace(/^Image:/i, '')
+      .split('|')[0]
+      .trim();
+    cleaned = cleaned.replaceAll(/^\[+|\]+$/g, '').trim();
+    if (cleaned && /\.(?:png|jpe?g|webp|gif)$/i.test(cleaned) && !candidates.includes(cleaned)) {
+      candidates.push(cleaned);
+    }
+  };
+
+  const galleryMatch = cleanComments.match(/\|\s*image[ \t]*=[ \t]*<gallery[^>]*>([\s\S]*?)<\/gallery>/i);
+  if (galleryMatch) {
+    for (const line of galleryMatch[1].split('\n')) {
+      addFile(line);
+    }
+  }
+
+  const imgLineMatch = cleanComments.match(/^\s*\|\s*image[ \t]*=[ \t]*([^\r\n]*)$/im);
+  if (imgLineMatch) {
+    const val = imgLineMatch[1].trim();
+    for (const m of val.matchAll(/\[\[(?:File|Image):([^|\]]+)/gi)) addFile(m[1]);
+    addFile(val);
+  }
+
+  addFile(`${pageName}.png`);
+  addFile(`${pageName}.jpg`);
+  return candidates;
+}
+
+/**
+ * wikitext から Japanese, Translation, imageCandidates を抽出
+ */
+function parseWikitext(wikitext, pageName) {
   const get = (key) => {
     const m = wikitext.match(new RegExp(`\\|${key}\\s*=\\s*(.*)`));
     if (!m) return null;
@@ -98,7 +158,7 @@ function parseWikitext(wikitext) {
   return {
     japanese: get('Japanese'),
     translation: get('Translation'),
-    image: get('Image'),
+    imageCandidates: extractImageCandidates(wikitext, pageName),
   };
 }
 
@@ -119,7 +179,7 @@ async function fetchWikitextBatch(pageNames) {
     if (page.missing !== undefined) continue;
     const content = page.revisions?.[0]?.slots?.main?.['*'];
     if (!content) continue;
-    result.set(page.title, parseWikitext(content));
+    result.set(page.title, parseWikitext(content, page.title));
   }
   return result;
 }
@@ -232,8 +292,8 @@ function buildMapping(gsheetSongs, wikiData, _wikiPages) {
 
     if (pageName) {
       const info = wikiData.get(pageName);
-      const image = info?.image || `${pageName}.png`;
-      mapped.push({ id: song.id, name: song.name, pageName, image, matchType });
+      const imageCandidates = info?.imageCandidates?.length ? info.imageCandidates : [`${pageName}.png`];
+      mapped.push({ id: song.id, name: song.name, pageName, imageCandidates, matchType });
     } else {
       unmapped.push(song);
     }
@@ -281,6 +341,8 @@ async function fetchImageUrls(imageFilenames) {
 
     if (data.query?.pages) {
       for (const page of Object.values(data.query.pages)) {
+        // InstantCommons 経由の Wikimedia Commons 無関係画像を除外し、Wiki ローカル画像のみ採用
+        if (page.imagerepository !== 'local') continue;
         if (page.imageinfo?.[0]?.url) {
           const normalizedTitle = page.title; // "File:Compass.png"
           // 正規化前の元の名前があればそれを使う
@@ -323,17 +385,26 @@ async function downloadImages(mapped, urlMap) {
       return;
     }
 
-    const url = urlMap.get(entry.image);
+    let resolvedImage = null;
+    let url = null;
+    for (const cand of entry.imageCandidates) {
+      const candidateUrl = urlMap.get(cand);
+      if (candidateUrl) {
+        resolvedImage = cand;
+        url = candidateUrl;
+        break;
+      }
+    }
     if (!url) {
-      console.log(`  ✗ URL不明: ID=${entry.id} (${entry.image})`);
+      console.log(`  ✗ URL不明: ID=${entry.id} (${entry.imageCandidates.join(', ')})`);
       failed++;
       return;
     }
 
     try {
       let buffer;
-      if (downloadedImages.has(entry.image)) {
-        buffer = downloadedImages.get(entry.image);
+      if (downloadedImages.has(resolvedImage)) {
+        buffer = downloadedImages.get(resolvedImage);
       } else {
         const res = await fetchRetry(url);
         const contentType = res.headers.get('content-type') || '';
@@ -343,9 +414,12 @@ async function downloadImages(mapped, urlMap) {
           return;
         }
         buffer = Buffer.from(await res.arrayBuffer());
-        downloadedImages.set(entry.image, buffer);
+        downloadedImages.set(resolvedImage, buffer);
       }
-      const webp = await sharp(buffer).webp({ quality: 85 }).toBuffer();
+      const webp = await sharp(buffer)
+        .resize({ width: 300, height: 300, fit: 'cover', withoutEnlargement: true })
+        .webp({ quality: 85 })
+        .toBuffer();
       await writeFile(outPath, webp);
       downloaded++;
       if (downloaded % 10 === 0) {
@@ -376,7 +450,7 @@ async function main() {
     return;
   }
 
-  const imageFilenames = [...new Set(mapped.map((m) => m.image))];
+  const imageFilenames = [...new Set(mapped.flatMap((m) => m.imageCandidates))];
   const urlMap = await fetchImageUrls(imageFilenames);
   await downloadImages(mapped, urlMap);
 
